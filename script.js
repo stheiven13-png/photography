@@ -18,7 +18,7 @@
     let lbIndex = -1;
 
     // ---------- Data ----------
-    fetch('photos.json')
+    fetch('photos.json', { cache: 'no-cache' })  // always check for a newer list
         .then((r) => r.json())
         .then((json) => {
             data = json;
