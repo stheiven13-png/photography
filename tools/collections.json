@@ -4,7 +4,7 @@
     "tagline": "Exploring the world.",
     "hero": 71,
     "email": "s.theiven13@gmail.com",
-    "countries": 13
+    "countries": 14
   },
   "types": [
     {
@@ -127,7 +127,7 @@
       "id": "thailand",
       "title": "Thailand",
       "region": "asia",
-      "subtitle": "Krabi, Phuket, Bangkok, Chiang Rai",
+      "subtitle": "Krabi, Phuket, Bangkok, Koh Samui, Chiang Rai",
       "years": "2023 to 2026",
       "cover": 43,
       "photos": [
@@ -220,6 +220,31 @@
           "n": 94,
           "type": "architecture",
           "caption": "The White Temple, Chiang Rai"
+        },
+        {
+          "n": 174,
+          "type": "architecture",
+          "caption": "Wat Pho in black and white, Bangkok"
+        },
+        {
+          "n": 175,
+          "type": "architecture",
+          "caption": "Giant Buddha, Wat Paknam, Bangkok"
+        },
+        {
+          "n": 176,
+          "type": "landscape",
+          "caption": "Elephants, Koh Samui"
+        },
+        {
+          "n": 177,
+          "type": "coast-sea",
+          "caption": "Leaning palm, Gulf of Thailand"
+        },
+        {
+          "n": 178,
+          "type": "coast-sea",
+          "caption": "Hidden beach, Gulf of Thailand"
         }
       ]
     },
@@ -278,7 +303,7 @@
       "title": "Singapore",
       "region": "asia",
       "subtitle": "Marina Bay, Gardens by the Bay, Jewel",
-      "years": "2024 to 2025",
+      "years": "2024 to 2026",
       "cover": 32,
       "photos": [
         {
@@ -330,6 +355,26 @@
           "n": 86,
           "type": "architecture",
           "caption": "Sri Mariamman Temple"
+        },
+        {
+          "n": 170,
+          "type": "city-night",
+          "caption": "Singapore skyline reflected at dawn"
+        },
+        {
+          "n": 171,
+          "type": "city-night",
+          "caption": "Marina Bay Sands reflected at dawn"
+        },
+        {
+          "n": 172,
+          "type": "city-night",
+          "caption": "Sunrise behind the ArtScience Museum"
+        },
+        {
+          "n": 173,
+          "type": "city-night",
+          "caption": "Sunrise over Marina Bay"
         }
       ]
     },
@@ -370,6 +415,36 @@
           "n": 165,
           "type": "landscape",
           "caption": "Mount Batur under the clouds"
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "title": "Tokyo",
+      "region": "asia",
+      "subtitle": "Tokyo, Japan",
+      "years": "2026",
+      "cover": 166,
+      "photos": [
+        {
+          "n": 166,
+          "type": "architecture",
+          "caption": "Fushimi Yagura and the Imperial Palace moat, Tokyo"
+        },
+        {
+          "n": 167,
+          "type": "city-night",
+          "caption": "Tokyo Tower above the city"
+        },
+        {
+          "n": 168,
+          "type": "architecture",
+          "caption": "Tokyo Tower"
+        },
+        {
+          "n": 169,
+          "type": "architecture",
+          "caption": "Tokyo Tower from below"
         }
       ]
     },
@@ -550,6 +625,11 @@
           "n": 88,
           "type": "landscape",
           "caption": "The road into Arches"
+        },
+        {
+          "n": 183,
+          "type": "landscape",
+          "caption": "Boulder field"
         }
       ]
     },
@@ -625,6 +705,26 @@
           "n": 107,
           "type": "landscape",
           "caption": "Yosemite Valley meadow"
+        },
+        {
+          "n": 179,
+          "type": "city-night",
+          "caption": "Empire State Building at night"
+        },
+        {
+          "n": 180,
+          "type": "city-night",
+          "caption": "Empire State Building and the moon"
+        },
+        {
+          "n": 181,
+          "type": "city-night",
+          "caption": "Midtown Manhattan"
+        },
+        {
+          "n": 182,
+          "type": "city-night",
+          "caption": "Manhattan at night"
         }
       ]
     },
