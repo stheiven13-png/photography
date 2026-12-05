@@ -4,7 +4,7 @@
     "tagline": "Exploring the world.",
     "hero": 71,
     "email": "s.theiven13@gmail.com",
-    "countries": 12
+    "countries": 13
   },
   "types": [
     {
@@ -165,11 +165,6 @@
           "n": 25,
           "type": "coast-sea",
           "caption": "Sea stack, Krabi"
-        },
-        {
-          "n": 26,
-          "type": "landscape",
-          "caption": "Hills at dusk"
         },
         {
           "n": 29,
@@ -335,6 +330,46 @@
           "n": 86,
           "type": "architecture",
           "caption": "Sri Mariamman Temple"
+        }
+      ]
+    },
+    {
+      "id": "indonesia",
+      "title": "Bali",
+      "region": "asia",
+      "subtitle": "Rice terraces and Mount Batur, Indonesia",
+      "years": "2023",
+      "cover": 162,
+      "photos": [
+        {
+          "n": 161,
+          "type": "landscape",
+          "caption": "Village below the volcano, Bali"
+        },
+        {
+          "n": 162,
+          "type": "landscape",
+          "caption": "Rice terraces, Bali"
+        },
+        {
+          "n": 163,
+          "type": "landscape",
+          "caption": "Coconut palms, Bali"
+        },
+        {
+          "n": 164,
+          "type": "landscape",
+          "caption": "Palms on the terraces, Bali"
+        },
+        {
+          "n": 26,
+          "type": "landscape",
+          "caption": "Mount Batur from Kintamani"
+        },
+        {
+          "n": 165,
+          "type": "landscape",
+          "caption": "Mount Batur under the clouds"
         }
       ]
     },
