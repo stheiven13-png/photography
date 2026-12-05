@@ -4,7 +4,7 @@
     "tagline": "Exploring the world.",
     "hero": 71,
     "email": "s.theiven13@gmail.com",
-    "countries": 11
+    "countries": 12
   },
   "types": [
     {
@@ -780,6 +780,131 @@
           "n": 137,
           "type": "landscape",
           "caption": "Night at the desert camp"
+        }
+      ]
+    },
+    {
+      "id": "oman",
+      "title": "Oman",
+      "region": "middle-east",
+      "subtitle": "Muscat, Wadi Shab and the coast",
+      "years": "2026",
+      "cover": 138,
+      "photos": [
+        {
+          "n": 138,
+          "type": "architecture",
+          "caption": "Sultan Qaboos Grand Mosque"
+        },
+        {
+          "n": 139,
+          "type": "architecture",
+          "caption": "The dome, Sultan Qaboos Grand Mosque"
+        },
+        {
+          "n": 140,
+          "type": "architecture",
+          "caption": "Prayer hall, Sultan Qaboos Grand Mosque"
+        },
+        {
+          "n": 141,
+          "type": "architecture",
+          "caption": "Carved arch, Sultan Qaboos Grand Mosque"
+        },
+        {
+          "n": 142,
+          "type": "architecture",
+          "caption": "Arch framing the dome"
+        },
+        {
+          "n": 143,
+          "type": "architecture",
+          "caption": "Minaret through the arcade"
+        },
+        {
+          "n": 144,
+          "type": "architecture",
+          "caption": "Arcade, Sultan Qaboos Grand Mosque"
+        },
+        {
+          "n": 145,
+          "type": "city-night",
+          "caption": "Sunrise over Muscat"
+        },
+        {
+          "n": 146,
+          "type": "coast-sea",
+          "caption": "Muttrah Corniche"
+        },
+        {
+          "n": 147,
+          "type": "coast-sea",
+          "caption": "Muttrah Bay"
+        },
+        {
+          "n": 148,
+          "type": "architecture",
+          "caption": "Muttrah Fort"
+        },
+        {
+          "n": 149,
+          "type": "city-night",
+          "caption": "Muttrah beneath the mountains"
+        },
+        {
+          "n": 150,
+          "type": "architecture",
+          "caption": "Incense burner monument, Riyam Park"
+        },
+        {
+          "n": 151,
+          "type": "landscape",
+          "caption": "Bimmah Sinkhole"
+        },
+        {
+          "n": 152,
+          "type": "landscape",
+          "caption": "Clear water, Bimmah Sinkhole"
+        },
+        {
+          "n": 153,
+          "type": "landscape",
+          "caption": "Canyon walls, Wadi Shab"
+        },
+        {
+          "n": 154,
+          "type": "landscape",
+          "caption": "Pools of Wadi Shab"
+        },
+        {
+          "n": 155,
+          "type": "landscape",
+          "caption": "The trail through Wadi Shab"
+        },
+        {
+          "n": 156,
+          "type": "landscape",
+          "caption": "Palms in Wadi Shab"
+        },
+        {
+          "n": 157,
+          "type": "landscape",
+          "caption": "Peaks above Wadi Shab"
+        },
+        {
+          "n": 158,
+          "type": "landscape",
+          "caption": "Salt pans on the coast"
+        },
+        {
+          "n": 159,
+          "type": "landscape",
+          "caption": "Salt pans"
+        },
+        {
+          "n": 160,
+          "type": "landscape",
+          "caption": "Al Hajar Mountains"
         }
       ]
     }
