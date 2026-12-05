@@ -127,14 +127,14 @@
       "id": "thailand",
       "title": "Thailand",
       "region": "asia",
-      "subtitle": "Krabi, Bangkok, the Gulf of Thailand, Chiang Rai",
+      "subtitle": "Krabi, the Gulf of Thailand, Bangkok, Chiang Mai, Chiang Rai",
       "years": "2023 to 2026",
       "cover": 43,
       "photos": [
         {
-          "n": 1,
+          "n": 43,
           "type": "coast-sea",
-          "caption": "Sunset over the Gulf of Thailand"
+          "caption": "Longtail boats, Gulf of Thailand"
         },
         {
           "n": 3,
@@ -162,9 +162,19 @@
           "caption": "Limestone islet, Krabi"
         },
         {
-          "n": 25,
+          "n": 31,
           "type": "coast-sea",
-          "caption": "Sea stack, Krabi"
+          "caption": "Longtail boats beneath the cliffs, Krabi"
+        },
+        {
+          "n": 34,
+          "type": "coast-sea",
+          "caption": "Longtails in the morning light"
+        },
+        {
+          "n": 89,
+          "type": "coast-sea",
+          "caption": "Longtail boats, Krabi"
         },
         {
           "n": 29,
@@ -177,49 +187,29 @@
           "caption": "Sunset over the Gulf of Thailand"
         },
         {
-          "n": 31,
-          "type": "coast-sea",
-          "caption": "Longtail boats beneath the cliffs, Krabi"
-        },
-        {
-          "n": 34,
-          "type": "coast-sea",
-          "caption": "Longtails in the morning light"
-        },
-        {
-          "n": 35,
-          "type": "coast-sea",
-          "caption": "Longtail boat, Krabi"
-        },
-        {
-          "n": 43,
-          "type": "coast-sea",
-          "caption": "Longtail boats, Gulf of Thailand"
-        },
-        {
-          "n": 52,
-          "type": "architecture",
-          "caption": "Temple spires, Bangkok"
-        },
-        {
           "n": 71,
           "type": "coast-sea",
           "caption": "Gulf of Thailand sunset"
         },
         {
-          "n": 89,
+          "n": 177,
           "type": "coast-sea",
-          "caption": "Longtail boats, Krabi"
+          "caption": "Leaning palm, Gulf of Thailand"
         },
         {
-          "n": 91,
-          "type": "city-night",
-          "caption": "Green walls"
+          "n": 178,
+          "type": "coast-sea",
+          "caption": "Hidden beach, Gulf of Thailand"
         },
         {
-          "n": 94,
+          "n": 176,
+          "type": "landscape",
+          "caption": "Elephants, Koh Samui"
+        },
+        {
+          "n": 52,
           "type": "architecture",
-          "caption": "The White Temple, Chiang Rai"
+          "caption": "Temple spires, Bangkok"
         },
         {
           "n": 174,
@@ -232,19 +222,59 @@
           "caption": "Giant Buddha, Wat Paknam, Bangkok"
         },
         {
-          "n": 176,
+          "n": 184,
+          "type": "architecture",
+          "caption": "Buddha beneath a banyan tree, Chiang Mai"
+        },
+        {
+          "n": 185,
+          "type": "architecture",
+          "caption": "Golden Buddha, Chiang Mai"
+        },
+        {
+          "n": 186,
+          "type": "architecture",
+          "caption": "Golden chedi, Chiang Mai"
+        },
+        {
+          "n": 187,
+          "type": "architecture",
+          "caption": "Temple guardians at sunset, Chiang Mai"
+        },
+        {
+          "n": 188,
           "type": "landscape",
-          "caption": "Elephants, Koh Samui"
+          "caption": "The old city moat, Chiang Mai"
         },
         {
-          "n": 177,
-          "type": "coast-sea",
-          "caption": "Leaning palm, Gulf of Thailand"
+          "n": 189,
+          "type": "architecture",
+          "caption": "Wat Rong Khun, the White Temple, Chiang Rai"
         },
         {
-          "n": 178,
-          "type": "coast-sea",
-          "caption": "Hidden beach, Gulf of Thailand"
+          "n": 190,
+          "type": "architecture",
+          "caption": "Rooflines of the White Temple"
+        },
+        {
+          "n": 191,
+          "type": "architecture",
+          "caption": "Guardian at the Blue Temple, Chiang Rai"
+        },
+        {
+          "n": 192,
+          "type": "architecture",
+          "caption": "Buddha at the Blue Temple"
+        },
+        {
+          "n": 193,
+          "type": "architecture",
+          "caption": "Gateway of the Blue Temple"
+        },
+        {
+          "n": 194,
+          "type": "architecture",
+          "caption": "Wat Huay Pla Kang, Chiang Rai"
         }
       ]
     },
