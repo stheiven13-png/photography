@@ -3,7 +3,8 @@
     "name": "Suthan Theiven",
     "tagline": "Exploring the world.",
     "hero": 71,
-    "email": "s.theiven13@gmail.com"
+    "email": "s.theiven13@gmail.com",
+    "countries": 11
   },
   "types": [
     {
@@ -35,6 +36,10 @@
     {
       "id": "americas",
       "label": "The Americas"
+    },
+    {
+      "id": "middle-east",
+      "label": "Middle East"
     }
   ],
   "collections": [
@@ -615,6 +620,166 @@
           "n": 69,
           "type": "landscape",
           "caption": "Volcano above the clouds"
+        }
+      ]
+    },
+    {
+      "id": "uae",
+      "title": "United Arab Emirates",
+      "region": "middle-east",
+      "subtitle": "Dubai, Abu Dhabi and the desert",
+      "years": "2026",
+      "cover": 108,
+      "photos": [
+        {
+          "n": 108,
+          "type": "architecture",
+          "caption": "Sheikh Zayed Grand Mosque at dusk"
+        },
+        {
+          "n": 109,
+          "type": "architecture",
+          "caption": "Grand Mosque entrance at night"
+        },
+        {
+          "n": 110,
+          "type": "architecture",
+          "caption": "Colonnade and reflecting pools, Grand Mosque"
+        },
+        {
+          "n": 111,
+          "type": "architecture",
+          "caption": "Inside the Grand Mosque"
+        },
+        {
+          "n": 112,
+          "type": "architecture",
+          "caption": "Rain of light, Louvre Abu Dhabi"
+        },
+        {
+          "n": 113,
+          "type": "architecture",
+          "caption": "Louvre Abu Dhabi from the water"
+        },
+        {
+          "n": 114,
+          "type": "architecture",
+          "caption": "Emirates Palace, Abu Dhabi"
+        },
+        {
+          "n": 115,
+          "type": "architecture",
+          "caption": "Gate of Emirates Palace"
+        },
+        {
+          "n": 116,
+          "type": "architecture",
+          "caption": "Burj Khalifa"
+        },
+        {
+          "n": 117,
+          "type": "city-night",
+          "caption": "Downtown Dubai"
+        },
+        {
+          "n": 118,
+          "type": "city-night",
+          "caption": "Burj Khalifa lit up at night"
+        },
+        {
+          "n": 119,
+          "type": "city-night",
+          "caption": "Light show on the Burj Khalifa"
+        },
+        {
+          "n": 120,
+          "type": "city-night",
+          "caption": "Abra at Souk Al Bahar"
+        },
+        {
+          "n": 121,
+          "type": "architecture",
+          "caption": "Dubai Frame"
+        },
+        {
+          "n": 122,
+          "type": "architecture",
+          "caption": "Museum of the Future"
+        },
+        {
+          "n": 123,
+          "type": "architecture",
+          "caption": "Burj Al Arab"
+        },
+        {
+          "n": 124,
+          "type": "architecture",
+          "caption": "Atlantis The Palm"
+        },
+        {
+          "n": 125,
+          "type": "architecture",
+          "caption": "Glass sculpture, Atlantis The Palm"
+        },
+        {
+          "n": 126,
+          "type": "city-night",
+          "caption": "Hazy sunrise over Dubai"
+        },
+        {
+          "n": 127,
+          "type": "city-night",
+          "caption": "Textile souk, Deira"
+        },
+        {
+          "n": 128,
+          "type": "city-night",
+          "caption": "Lanterns in the souk"
+        },
+        {
+          "n": 129,
+          "type": "city-night",
+          "caption": "Spice souk, Deira"
+        },
+        {
+          "n": 130,
+          "type": "landscape",
+          "caption": "Emirates A380 in flowers, Dubai Miracle Garden"
+        },
+        {
+          "n": 131,
+          "type": "landscape",
+          "caption": "Heart arches, Dubai Miracle Garden"
+        },
+        {
+          "n": 132,
+          "type": "landscape",
+          "caption": "Topiary elephants, Dubai Miracle Garden"
+        },
+        {
+          "n": 133,
+          "type": "landscape",
+          "caption": "Dune ridge at sunset"
+        },
+        {
+          "n": 134,
+          "type": "landscape",
+          "caption": "Red sun over the desert"
+        },
+        {
+          "n": 135,
+          "type": "landscape",
+          "caption": "Camels in the desert"
+        },
+        {
+          "n": 136,
+          "type": "landscape",
+          "caption": "Camels at the desert camp"
+        },
+        {
+          "n": 137,
+          "type": "landscape",
+          "caption": "Night at the desert camp"
         }
       ]
     }

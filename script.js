@@ -37,7 +37,7 @@
     // ---------- Home ----------
     function renderHome() {
         const all = Object.values(data.photos);
-        const countries = 10; // shown in the hero line; update if you add new countries
+        const countries = data.site.countries || 10; // set "countries" in tools/collections.json
         $('hero-sub').textContent = `${all.length} photographs from ${countries} countries.`;
 
         $('types').innerHTML = '<span class="chips-label">Browse by type</span>' + data.types.map((t) => {
