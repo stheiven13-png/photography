@@ -1,0 +1,622 @@
+{
+  "site": {
+    "name": "Suthan Theiven",
+    "tagline": "Exploring the world.",
+    "hero": 71,
+    "email": "s.theiven13@gmail.com"
+  },
+  "types": [
+    {
+      "id": "landscape",
+      "label": "Landscapes"
+    },
+    {
+      "id": "coast-sea",
+      "label": "Coast & sea"
+    },
+    {
+      "id": "architecture",
+      "label": "Temples & architecture"
+    },
+    {
+      "id": "city-night",
+      "label": "Cities & night"
+    }
+  ],
+  "regions": [
+    {
+      "id": "asia",
+      "label": "Asia"
+    },
+    {
+      "id": "europe",
+      "label": "Europe"
+    },
+    {
+      "id": "americas",
+      "label": "The Americas"
+    }
+  ],
+  "collections": [
+    {
+      "id": "angkor",
+      "title": "Angkor",
+      "region": "asia",
+      "subtitle": "Siem Reap, Cambodia",
+      "years": "2024",
+      "cover": 61,
+      "photos": [
+        {
+          "n": 61,
+          "type": "architecture",
+          "caption": "Angkor Wat, west facade"
+        },
+        {
+          "n": 67,
+          "type": "architecture",
+          "caption": "The five towers of Angkor Wat"
+        },
+        {
+          "n": 60,
+          "type": "architecture",
+          "caption": "Central tower, Angkor Wat"
+        },
+        {
+          "n": 90,
+          "type": "architecture",
+          "caption": "Tower detail, Angkor Wat"
+        },
+        {
+          "n": 54,
+          "type": "architecture",
+          "caption": "Upper gallery, Angkor Wat"
+        },
+        {
+          "n": 65,
+          "type": "architecture",
+          "caption": "Through the window, Angkor Wat"
+        },
+        {
+          "n": 77,
+          "type": "architecture",
+          "caption": "Looking up at Bakan"
+        },
+        {
+          "n": 40,
+          "type": "architecture",
+          "caption": "Faces of Bayon"
+        },
+        {
+          "n": 42,
+          "type": "architecture",
+          "caption": "Bayon tower"
+        },
+        {
+          "n": 58,
+          "type": "architecture",
+          "caption": "Bayon in the afternoon"
+        },
+        {
+          "n": 57,
+          "type": "architecture",
+          "caption": "Bayon outer gallery"
+        },
+        {
+          "n": 55,
+          "type": "architecture",
+          "caption": "Carved stone, Bayon"
+        },
+        {
+          "n": 73,
+          "type": "architecture",
+          "caption": "Monks at Phnom Bakheng"
+        },
+        {
+          "n": 79,
+          "type": "landscape",
+          "caption": "Sunset from Phnom Bakheng"
+        }
+      ]
+    },
+    {
+      "id": "thailand",
+      "title": "Thailand",
+      "region": "asia",
+      "subtitle": "Krabi, Phuket, Bangkok, Chiang Rai",
+      "years": "2023 to 2026",
+      "cover": 43,
+      "photos": [
+        {
+          "n": 1,
+          "type": "coast-sea",
+          "caption": "Sunset over the Andaman Sea, Phuket"
+        },
+        {
+          "n": 3,
+          "type": "coast-sea",
+          "caption": "Sea stack at sunset, Phuket"
+        },
+        {
+          "n": 8,
+          "type": "landscape",
+          "caption": "Limestone cliffs, Krabi"
+        },
+        {
+          "n": 19,
+          "type": "coast-sea",
+          "caption": "Railay Beach, Krabi"
+        },
+        {
+          "n": 21,
+          "type": "landscape",
+          "caption": "Karst peaks, Krabi"
+        },
+        {
+          "n": 24,
+          "type": "coast-sea",
+          "caption": "Limestone islet, Krabi"
+        },
+        {
+          "n": 25,
+          "type": "coast-sea",
+          "caption": "Sea stack, Krabi"
+        },
+        {
+          "n": 26,
+          "type": "landscape",
+          "caption": "Hills at dusk"
+        },
+        {
+          "n": 29,
+          "type": "coast-sea",
+          "caption": "Evening tide, Krabi"
+        },
+        {
+          "n": 30,
+          "type": "coast-sea",
+          "caption": "Sunset over the Andaman Sea"
+        },
+        {
+          "n": 31,
+          "type": "coast-sea",
+          "caption": "Longtail boats beneath the cliffs, Krabi"
+        },
+        {
+          "n": 34,
+          "type": "coast-sea",
+          "caption": "Longtails in the morning light"
+        },
+        {
+          "n": 35,
+          "type": "coast-sea",
+          "caption": "Longtail boat, Krabi"
+        },
+        {
+          "n": 43,
+          "type": "coast-sea",
+          "caption": "Longtail boats, Phi Phi"
+        },
+        {
+          "n": 52,
+          "type": "architecture",
+          "caption": "Temple spires, Bangkok"
+        },
+        {
+          "n": 71,
+          "type": "coast-sea",
+          "caption": "Andaman Sea sunset"
+        },
+        {
+          "n": 89,
+          "type": "coast-sea",
+          "caption": "Longtail boats, Krabi"
+        },
+        {
+          "n": 91,
+          "type": "city-night",
+          "caption": "Green walls"
+        },
+        {
+          "n": 94,
+          "type": "architecture",
+          "caption": "The White Temple, Chiang Rai"
+        }
+      ]
+    },
+    {
+      "id": "vietnam",
+      "title": "Central Vietnam",
+      "region": "asia",
+      "subtitle": "Ba Na Hills and Da Nang",
+      "years": "2024",
+      "cover": 51,
+      "photos": [
+        {
+          "n": 2,
+          "type": "architecture",
+          "caption": "Ba Na Hills, Da Nang"
+        },
+        {
+          "n": 38,
+          "type": "coast-sea",
+          "caption": "Palms on the beach, Da Nang"
+        },
+        {
+          "n": 49,
+          "type": "architecture",
+          "caption": "French Village, Ba Na Hills"
+        },
+        {
+          "n": 51,
+          "type": "architecture",
+          "caption": "Golden Bridge, Ba Na Hills"
+        },
+        {
+          "n": 59,
+          "type": "architecture",
+          "caption": "Castle in the clouds, Ba Na Hills"
+        },
+        {
+          "n": 63,
+          "type": "architecture",
+          "caption": "French Village, Ba Na Hills"
+        },
+        {
+          "n": 66,
+          "type": "architecture",
+          "caption": "Golden Bridge, Ba Na Hills"
+        },
+        {
+          "n": 74,
+          "type": "architecture",
+          "caption": "The hands of the Golden Bridge"
+        }
+      ]
+    },
+    {
+      "id": "singapore",
+      "title": "Singapore",
+      "region": "asia",
+      "subtitle": "Marina Bay, Gardens by the Bay, Jewel",
+      "years": "2024 to 2025",
+      "cover": 32,
+      "photos": [
+        {
+          "n": 11,
+          "type": "city-night",
+          "caption": "Marina Bay Sands at night"
+        },
+        {
+          "n": 32,
+          "type": "city-night",
+          "caption": "Supertrees at night, Gardens by the Bay"
+        },
+        {
+          "n": 33,
+          "type": "city-night",
+          "caption": "Supertree Grove"
+        },
+        {
+          "n": 36,
+          "type": "city-night",
+          "caption": "Supertrees glowing"
+        },
+        {
+          "n": 44,
+          "type": "city-night",
+          "caption": "Singapore skyline at night"
+        },
+        {
+          "n": 47,
+          "type": "city-night",
+          "caption": "Rain Vortex, Jewel Changi"
+        },
+        {
+          "n": 72,
+          "type": "architecture",
+          "caption": "Old Hill Street Police Station"
+        },
+        {
+          "n": 76,
+          "type": "city-night",
+          "caption": "Marina Bay Sands"
+        },
+        {
+          "n": 80,
+          "type": "city-night",
+          "caption": "Marina Bay at dusk"
+        },
+        {
+          "n": 86,
+          "type": "architecture",
+          "caption": "Sri Mariamman Temple"
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "title": "India",
+      "region": "asia",
+      "subtitle": "Hyderabad",
+      "years": "2026",
+      "cover": 93,
+      "photos": [
+        {
+          "n": 15,
+          "type": "city-night",
+          "caption": "City from above"
+        },
+        {
+          "n": 92,
+          "type": "landscape",
+          "caption": "Light through the clouds"
+        },
+        {
+          "n": 93,
+          "type": "architecture",
+          "caption": "Qutb Shahi Tombs, Hyderabad"
+        }
+      ]
+    },
+    {
+      "id": "europe-2014",
+      "title": "Paris, Rome & Venice",
+      "region": "europe",
+      "subtitle": "France and Italy",
+      "years": "2014",
+      "cover": 87,
+      "photos": [
+        {
+          "n": 4,
+          "type": "architecture",
+          "caption": "Stone bridge"
+        },
+        {
+          "n": 5,
+          "type": "architecture",
+          "caption": "Pantheon dome, Rome"
+        },
+        {
+          "n": 6,
+          "type": "architecture",
+          "caption": "Bramante Staircase, Vatican Museums"
+        },
+        {
+          "n": 10,
+          "type": "landscape",
+          "caption": "Lake and forest"
+        },
+        {
+          "n": 13,
+          "type": "architecture",
+          "caption": "Louvre, Paris"
+        },
+        {
+          "n": 17,
+          "type": "architecture",
+          "caption": "Louvre courtyard, Paris"
+        },
+        {
+          "n": 27,
+          "type": "architecture",
+          "caption": "Arc de Triomphe du Carrousel, Paris"
+        },
+        {
+          "n": 28,
+          "type": "architecture",
+          "caption": "Louvre Pyramid, Paris"
+        },
+        {
+          "n": 64,
+          "type": "landscape",
+          "caption": "Storm over the mountains"
+        },
+        {
+          "n": 68,
+          "type": "city-night",
+          "caption": "Grand Canal at dusk, Venice"
+        },
+        {
+          "n": 87,
+          "type": "architecture",
+          "caption": "Eiffel Tower, Paris"
+        }
+      ]
+    },
+    {
+      "id": "andalucia",
+      "title": "Andalucía",
+      "region": "europe",
+      "subtitle": "Seville and Granada, Spain",
+      "years": "2017",
+      "cover": 83,
+      "photos": [
+        {
+          "n": 14,
+          "type": "architecture",
+          "caption": "Palace of Charles V, Alhambra"
+        },
+        {
+          "n": 48,
+          "type": "architecture",
+          "caption": "Altarpiece, Seville Cathedral"
+        },
+        {
+          "n": 62,
+          "type": "architecture",
+          "caption": "Seville Cathedral facade"
+        },
+        {
+          "n": 83,
+          "type": "architecture",
+          "caption": "Seville Cathedral nave"
+        },
+        {
+          "n": 84,
+          "type": "architecture",
+          "caption": "Tower through a window, Alhambra"
+        }
+      ]
+    },
+    {
+      "id": "american-west",
+      "title": "The American West",
+      "region": "americas",
+      "subtitle": "Yellowstone, the Tetons, Utah",
+      "years": "2022",
+      "cover": 16,
+      "photos": [
+        {
+          "n": 9,
+          "type": "landscape",
+          "caption": "Hot springs, Yellowstone"
+        },
+        {
+          "n": 12,
+          "type": "landscape",
+          "caption": "Bison grazing, Yellowstone"
+        },
+        {
+          "n": 16,
+          "type": "landscape",
+          "caption": "Mesa Arch, Canyonlands"
+        },
+        {
+          "n": 18,
+          "type": "landscape",
+          "caption": "Red rock, Utah"
+        },
+        {
+          "n": 20,
+          "type": "landscape",
+          "caption": "Park Avenue, Arches"
+        },
+        {
+          "n": 22,
+          "type": "landscape",
+          "caption": "Canyonlands overlook"
+        },
+        {
+          "n": 23,
+          "type": "landscape",
+          "caption": "Train through the canyon"
+        },
+        {
+          "n": 37,
+          "type": "landscape",
+          "caption": "The Tetons"
+        },
+        {
+          "n": 88,
+          "type": "landscape",
+          "caption": "The road into Arches"
+        }
+      ]
+    },
+    {
+      "id": "california-ny",
+      "title": "California & New York",
+      "region": "americas",
+      "subtitle": "Bay Area, Big Sur, Yosemite, New York",
+      "years": "2016 to 2026",
+      "cover": 78,
+      "photos": [
+        {
+          "n": 7,
+          "type": "coast-sea",
+          "caption": "Sunrise behind the Bay Bridge"
+        },
+        {
+          "n": 39,
+          "type": "coast-sea",
+          "caption": "Cliffs and surf, Pacifica"
+        },
+        {
+          "n": 41,
+          "type": "city-night",
+          "caption": "Central Garden, Getty Center"
+        },
+        {
+          "n": 53,
+          "type": "landscape",
+          "caption": "Snowy peaks"
+        },
+        {
+          "n": 56,
+          "type": "landscape",
+          "caption": "Snowy peaks at dusk"
+        },
+        {
+          "n": 70,
+          "type": "coast-sea",
+          "caption": "Big Sur coast"
+        },
+        {
+          "n": 75,
+          "type": "coast-sea",
+          "caption": "Bixby Bridge, Big Sur"
+        },
+        {
+          "n": 78,
+          "type": "coast-sea",
+          "caption": "Golden Gate Bridge"
+        },
+        {
+          "n": 81,
+          "type": "city-night",
+          "caption": "Lower Manhattan, New York"
+        },
+        {
+          "n": 82,
+          "type": "landscape",
+          "caption": "Yosemite Valley"
+        },
+        {
+          "n": 85,
+          "type": "city-night",
+          "caption": "Bay Bridge from the air"
+        },
+        {
+          "n": 106,
+          "type": "landscape",
+          "caption": "Tunnel View, Yosemite"
+        },
+        {
+          "n": 107,
+          "type": "landscape",
+          "caption": "Yosemite Valley meadow"
+        }
+      ]
+    },
+    {
+      "id": "costa-rica",
+      "title": "Costa Rica",
+      "region": "americas",
+      "subtitle": "Arenal and the Pacific coast",
+      "years": "2025",
+      "cover": 50,
+      "photos": [
+        {
+          "n": 45,
+          "type": "landscape",
+          "caption": "Cow in the hills, Costa Rica"
+        },
+        {
+          "n": 46,
+          "type": "coast-sea",
+          "caption": "Pacific coast, Costa Rica"
+        },
+        {
+          "n": 50,
+          "type": "landscape",
+          "caption": "Arenal Volcano"
+        },
+        {
+          "n": 69,
+          "type": "landscape",
+          "caption": "Volcano above the clouds"
+        }
+      ]
+    }
+  ]
+}
