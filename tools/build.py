@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Build preview images and photos.json for the portfolio.
+"""Build the site: preview images and every HTML page.
 
 Usage (from the site folder):  python3 tools/build.py
 Needs Pillow:                  pip install Pillow
 
 Reads tools/collections.json (which photos go in which trip, their type and
 caption), makes small WebP previews in images/sm and images/md for any photo
-that doesn't have them yet, and writes photos.json for the site to load.
+that doesn't have them yet, and writes the pages from tools/templates (see
+tools/pages.py).
 """
 import json, os, sys
 from PIL import Image, ImageOps
+from pages import write_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'images')
@@ -49,7 +51,8 @@ def main():
                 t.save(out, 'WEBP', quality=QUALITY, method=6)
             with Image.open(os.path.join(IMG, 'md', f'{n}.webp')) as m:
                 w, h = m.size
-                r, g, b = m.convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0))
+            with Image.open(os.path.join(IMG, 'sm', f'{n}.webp')) as s:
+                r, g, b = s.convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0))
             photos[n] = {
                 'n': n, 'w': w, 'h': h,
                 'color': f'#{r:02x}{g:02x}{b:02x}',
@@ -60,16 +63,8 @@ def main():
             }
     on_disk = sorted(int(f[7:f.index(')')]) for f in os.listdir(IMG) if f.startswith('photo (') and ')' in f)
     unlisted = [n for n in on_disk if n not in seen]
-    out = {
-        'site': cfg['site'],
-        'types': cfg['types'],
-        'regions': cfg['regions'],
-        'collections': [{k: v for k, v in c.items() if k != 'photos'} | {'photos': [p['n'] for p in c['photos'] if p['n'] in photos]} for c in cfg['collections']],
-        'photos': photos,
-    }
-    with open(os.path.join(ROOT, 'photos.json'), 'w') as f:
-        json.dump(out, f, separators=(',', ':'))
-    print(f'photos.json written: {len(photos)} photos in {len(cfg["collections"])} collections')
+    pages = write_pages(cfg, photos)
+    print(f'{pages} pages written: {len(photos)} photos in {len(cfg["collections"])} collections')
     if missing:  print('Listed but no image file found:', missing)
     if unlisted: print('Image files not in any collection yet (add them to tools/collections.json):', unlisted)
 

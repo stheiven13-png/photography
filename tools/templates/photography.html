@@ -1,0 +1,40 @@
+    <section class="hero">
+        {{hero_img}}
+        <div class="shade"></div>
+{{nav}}
+        <div class="hero-text">
+            <h1>Exploring the world.</h1>
+            <p class="hero-sub">{{photo_count}} photographs from {{countries}} countries.</p>
+        </div>
+    </section>
+
+    <main class="wrap">
+        <div class="tabs" id="tabs" hidden>
+            <button type="button" data-view="place" aria-pressed="true">By place</button>
+            <button type="button" data-view="type" aria-pressed="false">By type</button>
+        </div>
+
+        <section id="by-place" aria-label="By place">
+            <div class="chips" id="regions" hidden>{{region_chips}}</div>
+            <div class="cards">
+{{trip_cards}}
+            </div>
+        </section>
+
+        <section id="by-type" aria-label="By type">
+            <div class="type-cards">
+{{type_cards}}
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2>About the photos</h2>
+            <p>Travel photography, from the temples of Angkor to the canyons of Utah.
+                Shot with Nikon D750 and increasingly, my 2-year old iPhone.</p>
+        </section>
+    </main>
+
+    <footer class="band">
+        <p>Prints, licensing or just hello</p>
+        <a class="button dark" href="/product?topic=photography#contact">Get in touch</a>
+    </footer>

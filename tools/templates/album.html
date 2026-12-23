@@ -1,0 +1,36 @@
+    <section class="hero hero-short">
+        {{hero_img}}
+        <div class="shade"></div>
+{{nav}}
+        <div class="hero-text">
+            <a class="back" href="/photography">← All collections</a>
+            <h1>{{heading}}</h1>
+            <p class="hero-sub">{{sub}}</p>
+        </div>
+    </section>
+
+    <main class="wrap">
+        <div class="chips" id="filters" hidden>{{filters}}</div>
+        <div class="masonry" id="grid">
+{{tiles}}
+        </div>
+        <a class="next-link" href="{{next_href}}"><small>{{next_label}}</small><strong>{{next_title}} →</strong></a>
+    </main>
+    <footer class="footer wrap">© Suthan Theiven</footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+        <button class="lb-btn lb-close" id="lb-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <figure class="lb-figure">
+            <img id="lb-img" alt="">
+            <figcaption><span id="lb-cap"></span><span id="lb-count"></span></figcaption>
+        </figure>
+        <button class="lb-btn lb-next" id="lb-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+    </div>

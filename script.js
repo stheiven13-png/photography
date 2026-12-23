@@ -1,266 +1,174 @@
-// Portfolio: loads photos.json once, then shows either the home page
-// (collections grouped by region) or a gallery (one collection or one type).
-// Grids use small WebP previews; the full-size photo only loads in the lightbox.
-//
-// Routes:  #/                 home
-//          #/c/<collection>   one trip, e.g. #/c/angkor
-//          #/type/<type>      every photo of one type, e.g. #/type/landscape
+// Small behaviours on top of finished HTML pages. Each part runs only on pages
+// that have it, and every page can be read without this file.
 
 (() => {
     const $ = (id) => document.getElementById(id);
-    const sm = (n) => `images/sm/${n}.webp`;
-    const md = (n) => `images/md/${n}.webp`;
-    const srcset = (n) => `${sm(n)} 480w, ${md(n)} 1200w`;
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    let data = null;
-    let current = [];   // photo numbers in the gallery now on screen, in order
-    let lbIndex = -1;
-
-    // ---------- Data ----------
-    fetch('photos.json', { cache: 'no-cache' })  // always check for a newer list
-        .then((r) => r.json())
-        .then((json) => {
-            data = json;
-            data.byId = Object.fromEntries(data.collections.map((c) => [c.id, c]));
-            renderHome();
-            route();
-        })
-        .catch((err) => {
-            console.error('Could not load photos.json', err);
-            $('regions').innerHTML = '<p class="region">Photos could not be loaded. Please refresh the page.</p>';
+    // ---------- Photography page: by place / by type ----------
+    const tabs = $('tabs');
+    if (tabs) {
+        const show = (view) => {
+            $('by-place').hidden = view !== 'place';
+            $('by-type').hidden = view !== 'type';
+            tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+        };
+        const fromHash = () => show(location.hash === '#by-type' ? 'type' : 'place');
+        tabs.hidden = false;
+        tabs.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-view]');
+            if (!b) return;
+            history.replaceState(null, '', b.dataset.view === 'type' ? '#by-type' : location.pathname);
+            show(b.dataset.view);
         });
-
-    const photo = (n) => data.photos[n];
-    const plural = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
-
-    // ---------- Home ----------
-    function renderHome() {
-        const all = Object.values(data.photos);
-        const countries = data.site.countries || 10; // set "countries" in tools/collections.json
-        $('hero-sub').textContent = `${all.length} photographs from ${countries} countries.`;
-
-        $('types').innerHTML = '<span class="chips-label">Browse by type</span>' + data.types.map((t) => {
-            const k = all.filter((p) => p.type === t.id).length;
-            return `<a class="chip" href="#/type/${t.id}">${esc(t.label)} <span class="n">${k}</span></a>`;
-        }).join('');
-
-        $('regions').innerHTML = data.regions.map((r) => {
-            const cols = data.collections.filter((c) => c.region === r.id);
-            if (!cols.length) return '';
-            const total = cols.reduce((s, c) => s + c.photos.length, 0);
-            return `
-            <section class="region">
-                <div class="region-head">
-                    <h2>${esc(r.label)}</h2>
-                    <span>${plural(cols.length, 'collection')} · ${plural(total, 'photo')}</span>
-                </div>
-                <div class="cards">
-                    ${cols.map((c) => `
-                    <a class="card" href="#/c/${c.id}">
-                        <div class="card-img" style="background:${photo(c.cover).color}">
-                            <img src="${sm(c.cover)}" srcset="${srcset(c.cover)}"
-                                 sizes="(max-width: 600px) 100vw, 400px"
-                                 alt="${esc(c.title)}" loading="lazy" decoding="async">
-                        </div>
-                        <div class="card-row">
-                            <span class="card-title">${esc(c.title)}</span>
-                            <span class="card-count">${plural(c.photos.length, 'photo')}</span>
-                        </div>
-                        <div class="card-sub">${esc(c.subtitle)} · ${esc(c.years)}</div>
-                    </a>`).join('')}
-                </div>
-            </section>`;
-        }).join('');
+        window.addEventListener('hashchange', fromHash);
+        fromHash();
     }
 
-    // ---------- Gallery ----------
-    function showGallery({ title, sub, cover, back, photos, filters, next }) {
-        const img = $('g-cover');
-        img.src = md(cover);
-        img.srcset = `${md(cover)} 1200w, ${photo(cover).full.replace(/ /g, '%20')} 2400w`;
-        img.sizes = '100vw';
-        img.alt = photo(cover).caption || title;
-        $('g-title').textContent = title;
-        $('g-sub').textContent = sub;
-        $('g-back').textContent = back.label;
-        $('g-back').href = back.href;
-
-        // Filter chips (types within a trip, or trips within a type)
-        let active = 'all';
-        const chips = $('g-filters');
-        const draw = () => {
-            const list = active === 'all' ? photos : photos.filter((n) => filters.match(n, active));
-            drawGrid(list);
-            chips.innerHTML = filters.options.length < 2 ? '' :
-                [{ id: 'all', label: 'All', k: photos.length }, ...filters.options].map((o) =>
-                    `<button class="chip${o.id === active ? ' active' : ''}" data-f="${o.id}" type="button">
-                        ${esc(o.label)} <span class="n">${o.k}</span></button>`).join('');
-        };
-        chips.onclick = (e) => {
-            const b = e.target.closest('[data-f]');
-            if (b) { active = b.dataset.f; draw(); }
-        };
-        draw();
-
-        const nl = $('g-next');
-        nl.href = next.href;
-        nl.innerHTML = `<small>${esc(next.label)}</small><strong>${esc(next.title)} →</strong>`;
-    }
-
-    function drawGrid(list) {
-        current = list;
-        $('g-grid').innerHTML = list.map((n, i) => {
-            const p = photo(n);
-            return `<button class="tile" type="button" data-i="${i}" style="background:${p.color}"
-                        aria-label="Open ${esc(p.caption || 'photo')}">
-                        <img src="${sm(n)}" srcset="${srcset(n)}"
-                             sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 440px"
-                             width="${p.w}" height="${p.h}" alt="${esc(p.caption)}"
-                             loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async">
-                    </button>`;
-        }).join('');
-        $('g-grid').querySelectorAll('img').forEach((img) => {
-            if (img.complete) img.classList.add('loaded');
-            else img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+    // ---------- Filter chips ----------
+    function setUpChips(box, apply) {
+        if (!box || !box.children.length) return;
+        box.hidden = false;
+        box.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-filter]');
+            if (!b) return;
+            box.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
+            apply(b.dataset.filter);
         });
     }
-
-    $('g-grid').addEventListener('click', (e) => {
-        const t = e.target.closest('.tile');
-        if (t) openLightbox(+t.dataset.i);
+    setUpChips($('regions'), (f) => {
+        document.querySelectorAll('.card').forEach((c) => { c.hidden = f !== 'all' && c.dataset.region !== f; });
     });
-
-    function collectionView(c) {
-        const idx = data.collections.indexOf(c);
-        const nextC = data.collections[(idx + 1) % data.collections.length];
-        const region = data.regions.find((r) => r.id === c.region);
-        const typeCounts = data.types
-            .map((t) => ({ id: t.id, label: t.label, k: c.photos.filter((n) => photo(n).type === t.id).length }))
-            .filter((t) => t.k > 0);
-        showGallery({
-            title: c.title,
-            sub: `${c.subtitle} · ${c.years} · ${plural(c.photos.length, 'photo')}`,
-            cover: c.cover,
-            back: { label: `← ${region ? region.label : 'All collections'}`, href: '#/' },
-            photos: c.photos,
-            filters: { options: typeCounts, match: (n, f) => photo(n).type === f },
-            next: { label: 'Next collection', title: nextC.title, href: `#/c/${nextC.id}` },
-        });
-        document.title = `${c.title} | Suthan Theiven Photography`;
-    }
-
-    function typeView(t) {
-        const photos = data.collections.flatMap((c) => c.photos).filter((n) => photo(n).type === t.id);
-        const tIdx = data.types.indexOf(t);
-        const nextT = data.types[(tIdx + 1) % data.types.length];
-        const options = data.collections
-            .map((c) => ({ id: c.id, label: c.title, k: photos.filter((n) => photo(n).collection === c.id).length }))
-            .filter((o) => o.k > 0);
-        showGallery({
-            title: t.label,
-            sub: `${plural(photos.length, 'photo')} across ${plural(options.length, 'collection')}`,
-            cover: photos[0],
-            back: { label: '← All collections', href: '#/' },
-            photos,
-            filters: { options, match: (n, f) => photo(n).collection === f },
-            next: { label: 'Next type', title: nextT.label, href: `#/type/${nextT.id}` },
-        });
-        document.title = `${t.label} | Suthan Theiven Photography`;
-    }
-
-    // ---------- Router ----------
-    function route() {
-        if (!data) return;
-        closeLightbox();
-        const h = location.hash;
-        const m = h.match(/^#\/(c|type)\/([\w-]+)/);
-        let found = null;
-        if (m && m[1] === 'c') found = data.byId[m[2]] && (() => collectionView(data.byId[m[2]]));
-        if (m && m[1] === 'type') {
-            const t = data.types.find((x) => x.id === m[2]);
-            found = t && (() => typeView(t));
-        }
-        $('view-home').hidden = !!found;
-        $('view-gallery').hidden = !found;
-        if (found) {
-            found();
-            window.scrollTo(0, 0);
-        } else {
-            document.title = 'Suthan Theiven | Photography';
-            const target = h.length > 1 && !h.startsWith('#/') && document.getElementById(h.slice(1));
-            if (target) target.scrollIntoView();
-            else if (h === '#/' || h === '') window.scrollTo(0, 0);
-        }
-    }
-    window.addEventListener('hashchange', route);
+    setUpChips($('filters'), (f) => {
+        document.querySelectorAll('.tile').forEach((t) => { t.hidden = f !== 'all' && t.dataset.key !== f; });
+    });
 
     // ---------- Lightbox ----------
     const lb = $('lightbox');
-    const lbImg = $('lb-img');
-    let lastFocus = null;
+    if (lb) {
+        const lbImg = $('lb-img');
+        let current = [];   // the photos on screen now, in order
+        let index = -1;
+        let lastFocus = null;
 
-    function setLightbox(i) {
-        const n = current.length;
-        lbIndex = (i + n) % n;
-        const p = photo(current[lbIndex]);
-        // Show the medium preview straight away (likely cached), then swap in the
-        // full-size original on big screens once it has downloaded.
-        lbImg.removeAttribute('srcset');
-        lbImg.src = md(p.n);
-        lbImg.alt = p.caption;
-        if (window.innerWidth * (window.devicePixelRatio || 1) > 1400) {
-            const full = new Image();
-            const want = lbIndex;
-            full.onload = () => { if (lbIndex === want) lbImg.src = full.src; };
-            full.src = p.full.replace(/ /g, '%20');
-        }
-        $('lb-cap').textContent = p.caption;
-        $('lb-count').textContent = `${lbIndex + 1} of ${n}`;
-        // Warm up the neighbours so next/previous feel instant
-        [lbIndex + 1, lbIndex - 1].forEach((j) => { new Image().src = md(current[(j + n) % n]); });
+        const set = (i) => {
+            const n = current.length;
+            index = (i + n) % n;
+            const tile = current[index];
+            const caption = tile.querySelector('img').alt;
+            // Show the medium preview straight away (likely cached), then swap in the
+            // full-size original on big screens once it has downloaded.
+            lbImg.src = tile.dataset.md;
+            lbImg.alt = caption;
+            if (window.innerWidth * (window.devicePixelRatio || 1) > 1400) {
+                const full = new Image();
+                full.onload = () => { if (current[index] === tile) lbImg.src = full.src; };
+                full.src = tile.href;
+            }
+            $('lb-cap').textContent = caption;
+            $('lb-count').textContent = `${index + 1} of ${n}`;
+            // Warm up the neighbours so next/previous feel instant
+            [index + 1, index - 1].forEach((j) => { new Image().src = current[(j + n) % n].dataset.md; });
+        };
+        const close = () => {
+            lb.hidden = true;
+            document.body.style.overflow = '';
+            index = -1;
+            if (lastFocus) lastFocus.focus();
+        };
+
+        $('grid').addEventListener('click', (e) => {
+            const tile = e.target.closest('.tile');
+            if (!tile || e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open a photo in a new tab
+            e.preventDefault();
+            current = [...document.querySelectorAll('.tile:not([hidden])')];
+            lastFocus = tile;
+            lb.hidden = false;
+            document.body.style.overflow = 'hidden';
+            set(current.indexOf(tile));
+            $('lb-close').focus();
+        });
+        $('lb-close').addEventListener('click', close);
+        $('lb-prev').addEventListener('click', () => set(index - 1));
+        $('lb-next').addEventListener('click', () => set(index + 1));
+        lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+        document.addEventListener('keydown', (e) => {
+            if (lb.hidden) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') set(index - 1);
+            if (e.key === 'ArrowRight') set(index + 1);
+            if (e.key === 'Tab') {   // keep keyboard focus inside the viewer
+                const btns = [...lb.querySelectorAll('button')];
+                const at = btns.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+                e.preventDefault();
+                btns[(at + btns.length) % btns.length].focus();
+            }
+        });
+
+        // Swipe left/right on phones
+        let touchX = null;
+        lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 50) set(index + (dx < 0 ? 1 : -1));
+            touchX = null;
+        });
     }
 
-    function openLightbox(i) {
-        lastFocus = document.activeElement;
-        lb.hidden = false;
-        document.body.style.overflow = 'hidden';
-        setLightbox(i);
-        $('lb-close').focus();
+    // ---------- Contact form ----------
+    const form = $('contact-form');
+    if (form) {
+        const status = $('form-status');
+        const button = form.querySelector('button[type=submit]');
+        const ask = () => { $('ask').textContent = form.querySelector('[name=topic]:checked').dataset.ask; };
+
+        // Links like /product?topic=photography#contact pick the topic for you
+        const wanted = new URLSearchParams(location.search).get('topic');
+        form.querySelectorAll('[name=topic]').forEach((r) => {
+            if (r.dataset.key === wanted) r.checked = true;
+            r.addEventListener('change', ask);
+        });
+        ask();
+        document.querySelectorAll('[data-topic]').forEach((a) => a.addEventListener('click', () => {
+            form.querySelector(`[data-key=${a.dataset.topic}]`).checked = true;
+            ask();
+        }));
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(form));
+            button.disabled = true;
+            status.textContent = 'Sending…';
+            let result = 0;
+            try {
+                const r = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                result = r.status;
+            } catch { /* offline or blocked: handled below */ }
+            button.disabled = false;
+
+            if (result === 200) {
+                form.reset();
+                ask();
+                status.textContent = 'Thanks, your message is in my inbox. I’ll reply by email.';
+                return;
+            }
+            if (result === 400) {
+                status.textContent = 'Please check your name, email address and message, then send again.';
+                return;
+            }
+            // The email service isn't available: hand the message to the visitor's
+            // own email app, and keep what they wrote on the page.
+            const mail = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${data.topic}: message from ${data.name}`)}&body=${encodeURIComponent(data.message)}`;
+            status.textContent = 'This hasn’t been sent yet. Please send it from your email app: ';
+            const link = document.createElement('a');
+            link.href = mail;
+            link.textContent = `write to ${form.dataset.email}`;
+            status.append(link);
+            location.href = mail;
+        });
     }
-
-    function closeLightbox() {
-        if (lb.hidden) return;
-        lb.hidden = true;
-        document.body.style.overflow = '';
-        lbIndex = -1;
-        if (lastFocus) lastFocus.focus();
-    }
-
-    $('lb-close').addEventListener('click', closeLightbox);
-    $('lb-prev').addEventListener('click', () => setLightbox(lbIndex - 1));
-    $('lb-next').addEventListener('click', () => setLightbox(lbIndex + 1));
-    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-    document.addEventListener('keydown', (e) => {
-        if (lb.hidden) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') setLightbox(lbIndex - 1);
-        if (e.key === 'ArrowRight') setLightbox(lbIndex + 1);
-    });
-
-    // Swipe left/right on phones
-    let touchX = null;
-    lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', (e) => {
-        if (touchX === null) return;
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 50) setLightbox(lbIndex + (dx < 0 ? 1 : -1));
-        touchX = null;
-    });
-
-    // ---------- Top bar turns solid after the hero ----------
-    const bar = $('topbar');
-    const onScroll = () => bar.classList.toggle('solid', window.scrollY > 60);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
 })();
