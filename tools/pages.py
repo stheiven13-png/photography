@@ -52,7 +52,7 @@ def write_pages(cfg, photos):
 
     person = {
         '@type': 'Person', '@id': base + '/#person', 'name': name, 'url': base + '/',
-        'jobTitle': 'Staff Product Lead',
+        'image': base + '/images/suthan-theiven.jpg', 'jobTitle': 'Staff Product Lead',
         'description': 'Software product leader, strategist and travel photographer.',
         'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'Rotman School of Management, University of Toronto'},
                      {'@type': 'CollegeOrUniversity', 'name': 'University of Waterloo'}],
