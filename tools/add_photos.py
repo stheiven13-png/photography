@@ -4,12 +4,13 @@
 Usage (from the site folder):
     python3 tools/add_photos.py "C:/path/to/IMG_1234.JPG" "C:/path/to/IMG_1240.JPG" ...
 
-Each photo is resized to 2400px on its long edge, rotated upright, saved as
+Each photo is resized to 2400px on its long edge, rotated upright, converted to
+sRGB so phone colours (Display P3) don't come out dull, saved as
 images/photo (N).jpg using the next free numbers, and stripped of GPS location.
 It prints the numbers it used so you can add them to tools/collections.json.
 """
-import os, re, sys
-from PIL import Image, ImageOps
+import io, os, re, sys
+from PIL import Image, ImageCms, ImageOps
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,11 @@ def main(paths):
     for src in paths:
         im = Image.open(src)
         exif = im.getexif()
+        icc = im.info.get('icc_profile')
         im = ImageOps.exif_transpose(im).convert('RGB')
+        if icc:
+            im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile('sRGB'))
+        im.info.pop('icc_profile', None)
         im.thumbnail((LONG_EDGE, LONG_EDGE), Image.LANCZOS)
         exif.pop(0x8825, None)           # GPS location
         exif.pop(0x0112, None)           # orientation (already applied)
