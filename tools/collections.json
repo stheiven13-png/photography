@@ -137,7 +137,7 @@
       "id": "thailand",
       "title": "Thailand",
       "region": "asia",
-      "subtitle": "Krabi, the Gulf of Thailand, Bangkok, Chiang Mai, Chiang Rai",
+      "subtitle": "Krabi, the Gulf of Thailand, Bangkok, Pattaya, Chiang Mai, Chiang Rai",
       "years": "2023 to 2026",
       "cover": 43,
       "photos": [
@@ -162,11 +162,6 @@
           "caption": "Railay Beach, Krabi"
         },
         {
-          "n": 21,
-          "type": "landscape",
-          "caption": "Karst peaks, Krabi"
-        },
-        {
           "n": 24,
           "type": "coast-sea",
           "caption": "Limestone islet, Krabi"
@@ -175,11 +170,6 @@
           "n": 31,
           "type": "coast-sea",
           "caption": "Longtail boats beneath the cliffs, Krabi"
-        },
-        {
-          "n": 34,
-          "type": "coast-sea",
-          "caption": "Longtails in the morning light"
         },
         {
           "n": 89,
@@ -192,11 +182,6 @@
           "caption": "Evening tide, Krabi"
         },
         {
-          "n": 30,
-          "type": "coast-sea",
-          "caption": "Sunset over the Gulf of Thailand"
-        },
-        {
           "n": 71,
           "type": "coast-sea",
           "caption": "Gulf of Thailand sunset"
@@ -207,14 +192,14 @@
           "caption": "Leaning palm, Gulf of Thailand"
         },
         {
-          "n": 178,
-          "type": "coast-sea",
-          "caption": "Hidden beach, Gulf of Thailand"
-        },
-        {
           "n": 176,
           "type": "landscape",
           "caption": "Elephants, Koh Samui"
+        },
+        {
+          "n": 199,
+          "type": "architecture",
+          "caption": "The Grand Palace, Bangkok"
         },
         {
           "n": 52,
@@ -230,6 +215,21 @@
           "n": 175,
           "type": "architecture",
           "caption": "Giant Buddha, Wat Paknam, Bangkok"
+        },
+        {
+          "n": 200,
+          "type": "architecture",
+          "caption": "City Pillar Shrine, Bangkok"
+        },
+        {
+          "n": 201,
+          "type": "architecture",
+          "caption": "Carved figures at the Sanctuary of Truth, Pattaya"
+        },
+        {
+          "n": 202,
+          "type": "architecture",
+          "caption": "Light inside the Sanctuary of Truth, Pattaya"
         },
         {
           "n": 184,
@@ -617,8 +617,8 @@
       "id": "american-west",
       "title": "The American West",
       "region": "americas",
-      "subtitle": "Yellowstone, the Tetons, Utah, Arizona",
-      "years": "2022",
+      "subtitle": "Yellowstone, the Tetons, Utah, Arizona, Joshua Tree",
+      "years": "2022 to 2023",
       "cover": 16,
       "photos": [
         {
@@ -672,9 +672,9 @@
           "caption": "The road into Arches"
         },
         {
-          "n": 183,
+          "n": 203,
           "type": "landscape",
-          "caption": "Boulder field"
+          "caption": "Boulders and Joshua trees, Joshua Tree National Park"
         }
       ]
     },
